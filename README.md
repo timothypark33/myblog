@@ -1,46 +1,29 @@
-# Astro Starter Kit: Basics
+# Timothy Blog
 
-```sh
-npm create astro@latest -- --template basics
-```
+제품과 개발을 함께 고민하는 개인 블로그입니다.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## 왜 Astro인가
 
-## 🚀 Project Structure
+- **빠른 로딩** — 정적 생성(SSG)으로 HTML을 미리 빌드해서 보여줍니다.
+- **마크다운 중심** — 글쓰기에 집중할 수 있도록 콘텐츠는 마크다운으로 관리합니다.
+- **가벼운 구조** — 필요한 페이지만 JS를 쓰고, 나머지는 HTML/CSS만으로 동작합니다.
 
-Inside of your Astro project, you'll see the following folders and files:
+그래서 블로그처럼 콘텐츠가 많은 사이트에 맞다고 판단해 Astro로 만들었습니다.
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+## 어떤 글이 올라오나요
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+- **기술** — 웹 프론트엔드, 아키텍처, 성능, UI 설계 등
+- **프로젝트** — 만들고 있는 것, 자동화·도구 이야기
+- **회고·생각** — 제품 관점, 성장, 왜 이렇게 했는지
 
-## 🧞 Commands
+완벽하지 않아도 꾸준히 쌓아가는 게 목표입니다.
 
-All commands are run from the root of the project, from a terminal:
+## 함께해 주세요
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+자주 들러 주시면 감사합니다.  
+피드백이나 이야기 나누고 싶으시면 편하게 연락 주세요.
 
-## 👀 Want to learn more?
+---
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- **개발**: Astro
+- **배포**: Vercel
