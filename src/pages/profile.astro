@@ -1,0 +1,83 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="프로필 — Timothy Blog" description="Timothy 소개">
+  <h1 class="page-title">프로필</h1>
+
+  <section class="profile-content">
+    <p class="profile-intro">
+      안녕하세요, Timothy입니다. 웹 프론트엔드 개발을 하면서, 화면 구현을 넘어 <strong>제품 전체를 설계하는 사람</strong>이 되고 싶어 합니다.
+    </p>
+
+    <h2 class="profile-heading">좋아하는 것</h2>
+    <p class="profile-detail">
+      왜 이렇게 설계해야 하는지 고민하는 것, 복잡한 기술을 쉽게 설명하는 것, 기획부터 운영까지 제품의 처음과 끝을 보는 관점, 그리고 불필요한 기능을 덜어내고 진짜 필요한 것만 남기는 UX.
+    </p>
+
+    <h2 class="profile-heading">관심 분야</h2>
+    <p class="profile-detail">
+      React / Next.js 기반 웹 서비스 아키텍처, 성능 최적화·빌드 전략, 테이블·에디터 같은 코어 UI 컴포넌트 설계, AI 자동화, SaaS 제품 설계와 글로벌 확장.
+    </p>
+
+    <h2 class="profile-heading">요즘 하는 것</h2>
+    <p class="profile-detail">
+      웹 테이블 라이브러리 설계, 기획·문서 자동화 연구, LLM 기반 업무 보조 시스템, 제품을 더 잘 만들기 위한 도메인 지식 탐구.
+    </p>
+
+    <h2 class="profile-heading">목표</h2>
+    <p class="profile-detail">
+      좋은 코드를 짜는 개발자를 넘어, <strong>사람과 문제를 이해하는 제품 설계자</strong>가 되는 것. 기술은 수단이고, 결국 중요한 건 사람이라고 믿습니다.
+    </p>
+
+    <p class="profile-outro">
+      같이 성장하고 싶은 분들은 언제든 환영입니다 🙌
+    </p>
+  </section>
+</Layout>
+
+<style>
+  .page-title {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    margin-bottom: 32px;
+  }
+
+  .profile-content {
+    max-width: 42rem;
+  }
+
+  .profile-intro {
+    font-size: 1.125rem;
+    line-height: 1.75;
+    color: var(--text);
+    margin: 0 0 16px;
+  }
+
+  .profile-heading {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin: 24px 0 8px;
+  }
+
+  .profile-heading:first-of-type {
+    margin-top: 0;
+  }
+
+  .profile-detail {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--text-sub);
+    margin: 0;
+  }
+
+  .profile-outro {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--text-sub);
+    margin: 24px 0 0;
+  }
+</style>
