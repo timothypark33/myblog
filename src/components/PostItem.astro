@@ -1,0 +1,88 @@
+---
+interface Props {
+  title: string;
+  date: Date;
+  description?: string;
+  tags?: string[];
+  slug: string;
+}
+
+const { title, date, description, tags = [], slug } = Astro.props;
+
+const formattedDate = date.toLocaleDateString('ko-KR', {
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+}).replace(/\. /g, '-').replace('.', '');
+---
+
+<article class="post-item" data-tags={tags.join(',')}>
+  <a href={`/blog/${slug}`} class="post-link">
+    <div class="post-meta">
+      <time datetime={date.toISOString()}>{formattedDate}</time>
+      {tags.map((tag) => (
+        <span class="post-tag">{tag}</span>
+      ))}
+    </div>
+    <h3 class="post-title">{title}</h3>
+    {description && <p class="post-desc">{description}</p>}
+  </a>
+</article>
+
+<style>
+  .post-item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .post-link {
+    display: block;
+    padding: 16px 0;
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.15s ease;
+  }
+
+  .post-link:hover .post-title {
+    color: var(--accent);
+  }
+
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  time {
+    font-size: 0.8125rem;
+    color: var(--text-sub);
+  }
+
+  .post-tag {
+    font-size: 0.75rem;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    padding: 1px 8px;
+    border-radius: 9999px;
+    font-weight: 500;
+  }
+
+  .post-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text);
+    margin: 0;
+  }
+
+  .post-desc {
+    font-size: 0.875rem;
+    color: var(--text-sub);
+    margin-top: 4px;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

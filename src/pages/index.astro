@@ -1,11 +1,57 @@
 ---
-import Welcome from '../components/Welcome.astro';
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import TagFilter from '../components/TagFilter.astro';
+import PostItem from '../components/PostItem.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const posts = (await getCollection('blog'))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const allTags = [...new Set(posts.flatMap((post) => post.data.tags))];
 ---
 
 <Layout>
-	<Welcome />
+  <section class="intro">
+    <h1>Timothy Blog</h1>
+    <p>기술, 회고, 프로젝트, TIL을 기록합니다.</p>
+  </section>
+
+  <TagFilter tags={allTags} />
+
+  <section class="post-list">
+    {posts.map((post) => (
+      <PostItem
+        title={post.data.title}
+        date={post.data.date}
+        description={post.data.description}
+        tags={post.data.tags}
+        slug={post.id}
+      />
+    ))}
+  </section>
 </Layout>
+
+<style>
+  .intro {
+    margin-bottom: 32px;
+  }
+
+  .intro h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+
+  .intro p {
+    color: var(--text-sub);
+    font-size: 1rem;
+  }
+
+  .post-list {
+    display: flex;
+    flex-direction: column;
+  }
+</style>

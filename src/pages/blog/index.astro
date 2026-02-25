@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import TagFilter from '../../components/TagFilter.astro';
+import PostItem from '../../components/PostItem.astro';
+
+const posts = (await getCollection('blog'))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const allTags = [...new Set(posts.flatMap((post) => post.data.tags))];
+---
+
+<Layout title="글 — Timothy Blog">
+  <h1 class="page-title">글</h1>
+
+  <TagFilter tags={allTags} />
+
+  <section class="post-list">
+    {posts.map((post) => (
+      <PostItem
+        title={post.data.title}
+        date={post.data.date}
+        description={post.data.description}
+        tags={post.data.tags}
+        slug={post.id}
+      />
+    ))}
+  </section>
+</Layout>
+
+<style>
+  .page-title {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    margin-bottom: 32px;
+  }
+
+  .post-list {
+    display: flex;
+    flex-direction: column;
+  }
+</style>

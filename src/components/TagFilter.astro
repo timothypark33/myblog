@@ -1,0 +1,76 @@
+---
+interface Props {
+  tags: string[];
+  activeTag?: string;
+}
+
+const { tags, activeTag = '전체' } = Astro.props;
+const allTags = ['전체', ...tags];
+---
+
+<div class="tag-filter" data-active={activeTag}>
+  {allTags.map((tag) => (
+    <button
+      class:list={['tag-pill', { active: tag === activeTag }]}
+      data-tag={tag}
+      type="button"
+    >
+      {tag}
+    </button>
+  ))}
+</div>
+
+<style>
+  .tag-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+
+  .tag-pill {
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    border: none;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    font-family: inherit;
+  }
+
+  .tag-pill:hover {
+    opacity: 0.8;
+  }
+
+  .tag-pill.active {
+    background: var(--accent);
+    color: #ffffff;
+  }
+</style>
+
+<script>
+  const container = document.querySelector('.tag-filter');
+  const pills = container?.querySelectorAll('.tag-pill');
+  const postItems = document.querySelectorAll('[data-tags]');
+
+  pills?.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      pills.forEach((p) => p.classList.remove('active'));
+      pill.classList.add('active');
+
+      const tag = pill.getAttribute('data-tag');
+
+      postItems.forEach((item) => {
+        if (tag === '전체') {
+          (item as HTMLElement).style.display = '';
+        } else {
+          const tags = item.getAttribute('data-tags')?.split(',') ?? [];
+          (item as HTMLElement).style.display = tags.includes(tag!) ? '' : 'none';
+        }
+      });
+    });
+  });
+</script>

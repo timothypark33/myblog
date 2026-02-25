@@ -1,0 +1,100 @@
+---
+import Layout from './Layout.astro';
+import ViewCounter from '../components/ViewCounter.astro';
+
+interface Props {
+  title: string;
+  date: Date;
+  description: string;
+  tags: string[];
+  slug: string;
+}
+
+const { title, date, description, tags, slug } = Astro.props;
+
+const formattedDate = date.toLocaleDateString('ko-KR', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+
+const readingTime = (text: string) => {
+  const words = text.split(/\s+/).length;
+  const minutes = Math.ceil(words / 200);
+  return `${minutes}분 읽기`;
+};
+---
+
+<Layout title={`${title} — Timothy Blog`} description={description}>
+  <article class="post">
+    <header class="post-header">
+      <h1 class="post-title">{title}</h1>
+      <div class="post-meta">
+        <time datetime={date.toISOString()}>{formattedDate}</time>
+        <span class="meta-sep">&middot;</span>
+        <ViewCounter slug={slug} />
+        <span class="meta-sep">&middot;</span>
+        {tags.map((tag) => (
+          <span class="post-tag">{tag}</span>
+        ))}
+      </div>
+    </header>
+
+    <hr class="divider" />
+
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .post {
+    padding-bottom: 48px;
+  }
+
+  .post-header {
+    margin-bottom: 24px;
+  }
+
+  .post-title {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8125rem;
+    color: var(--text-sub);
+  }
+
+  .meta-sep {
+    color: var(--border);
+  }
+
+  .post-tag {
+    font-size: 0.75rem;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    padding: 1px 8px;
+    border-radius: 9999px;
+    font-weight: 500;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 24px 0 32px;
+  }
+
+  @media (max-width: 639px) {
+    .post-title {
+      font-size: 1.5rem;
+    }
+  }
+</style>

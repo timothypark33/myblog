@@ -1,0 +1,42 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="footer-inner container">
+    <p>
+      &copy; {year} Timothy &middot;
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a> &middot;
+      <a href="/rss.xml">RSS</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-inner {
+    padding: 32px 24px;
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--text-sub);
+  }
+
+  .footer-inner a {
+    color: var(--text-sub);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .footer-inner a:hover {
+    color: var(--text);
+  }
+
+  @media (max-width: 639px) {
+    .footer-inner {
+      padding: 32px 16px;
+    }
+  }
+</style>
