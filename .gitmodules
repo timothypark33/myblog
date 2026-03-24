@@ -1,0 +1,3 @@
+[submodule "content/public-vault"]
+	path = content/public-vault
+	url = https://github.com/timothypark33/vault-public.git
